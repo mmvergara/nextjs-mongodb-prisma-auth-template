@@ -206,6 +206,16 @@ export default function DocsPage() {
             Everything you need to run the template, understand how sign-in and
             protected routes work, and build your app on top of it.
           </p>
+          <p className="note">
+            The <code>master</code> branch is trimmed down to the template
+            itself: the auth code, a plain home page and placeholder metadata,
+            so your copy has nothing to delete. This site and its docs live on
+            the{" "}
+            <a className="link" href={`${site.repo}/tree/site`}>
+              <code>site</code>
+            </a>{" "}
+            branch.
+          </p>
         </header>
 
         <section aria-labelledby="quick-start">
