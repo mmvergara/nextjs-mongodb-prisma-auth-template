@@ -38,4 +38,4 @@ export const site = {
   ],
 };
 
-export const repoFile = (path: string) => `${site.repo}/blob/master/${path}`;
+export const repoFile = (path: string) => `${site.repo}/blob/main/${path}`;

@@ -207,7 +207,7 @@ export default function DocsPage() {
             protected routes work, and build your app on top of it.
           </p>
           <p className="note">
-            The <code>master</code> branch is trimmed down to the template
+            The <code>main</code> branch is trimmed down to the template
             itself: the auth code, a plain home page and placeholder metadata,
             so your copy has nothing to delete. This site and its docs live on
             the{" "}
