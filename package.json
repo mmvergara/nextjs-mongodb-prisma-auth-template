@@ -4,28 +4,30 @@
   "private": true,
   "author": "mmvergara",
   "description": "Template repository for building a Next.js application with MongoDB, Prisma, and Next Auth authentication",
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "prisma generate && next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
-    "@auth/prisma-adapter": "^2.0.0",
-    "@prisma/client": "^5.13.0",
-    "bcryptjs": "^2.4.3",
-    "next": "^14.2.18",
-    "next-auth": "^5.0.0-beta.17",
-    "react": "^18",
-    "react-dom": "^18",
-    "zod": "^3.23.5"
+    "@prisma/client": "^6.19.3",
+    "better-auth": "^1.7.29",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/bcryptjs": "^2.4.6",
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "prisma": "^5.13.0",
-    "typescript": "^5"
+    "@types/node": "^24",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "^16.4.6",
+    "prisma": "^6.19.3",
+    "typescript": "^5.9.3"
   }
 }

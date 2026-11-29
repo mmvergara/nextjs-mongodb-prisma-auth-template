@@ -15,6 +15,7 @@ export default function SignUpPage() {
     const { error } = await signUpSchema.safeParseAsync(formValues);
     if (error) {
       alert(error.issues[0].message);
+      return;
     }
 
     const res = await signUpAction(formValues);
@@ -37,7 +38,7 @@ export default function SignUpPage() {
             color: "#777",
           }}
         >
-          Demo app, please don't use your real email or password
+          Demo app, please don&apos;t use your real email or password
         </p>
         <input name="username" type="text" placeholder="Username" />
         <input name="email" type="email" placeholder="Email" />

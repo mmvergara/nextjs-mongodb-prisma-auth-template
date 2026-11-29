@@ -1,20 +1,23 @@
 import * as z from "zod";
-const { object, string } = z;
 
-export const signInSchema = object({
-  email: string({ required_error: "Email is required" }).email("Invalid email"),
-  password: string({ required_error: "Password is required" })
-    .min(8, "Password must be more than 8 characters")
-    .max(32, "Password must be less than 32 characters"),
+const email = z.email({
+  error: (issue) =>
+    issue.input === undefined ? "Email is required" : "Invalid email",
 });
+
+const password = z
+  .string({ error: "Password is required" })
+  .min(8, "Password must be more than 8 characters")
+  .max(32, "Password must be less than 32 characters");
+
+export const signInSchema = z.object({ email, password });
 export type SignInValues = z.infer<typeof signInSchema>;
 
-export const signUpSchema = object({
-  email: string({ required_error: "Email is required" }).email("Invalid email"),
-  password: string({ required_error: "Password is required" })
-    .min(8, "Password must be more than 8 characters")
-    .max(32, "Password must be less than 32 characters"),
-  username: string({ required_error: "Username is required" })
+export const signUpSchema = z.object({
+  email,
+  password,
+  username: z
+    .string({ error: "Username is required" })
     .min(4, "Username is required")
     .max(32, "Username must be less than 32 characters"),
 });

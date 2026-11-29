@@ -1,34 +1,18 @@
-import { auth, signOut } from "@/auth";
+import { headers } from "next/headers";
+import { auth } from "@/lib/auth";
+import { signOutAction } from "@/lib/actions";
 import Link from "next/link";
-import {
-  isRedirectError,
-  redirect,
-} from "next/dist/client/components/redirect";
 import { SubmitButton } from "@/components/SubmitButton";
 
 export default async function Home() {
-  const session = await auth();
+  const session = await auth.api.getSession({ headers: await headers() });
   return (
     <main>
       <section className="main-container">
         <h1 className="header-text">NextJS MongoDB Prisma Auth</h1>
         <p>Current User : {session?.user?.email || "None"}</p>
         {session?.user ? (
-          <form
-            action={async () => {
-              "use server";
-              try {
-                await signOut({ redirect: false });
-              } catch (err) {
-                if (isRedirectError(err)) {
-                  console.error(err);
-                  throw err;
-                }
-              } finally {
-                redirect("/");
-              }
-            }}
-          >
+          <form action={signOutAction}>
             <SubmitButton
               pendingText="Signing out..."
               className="p-2 px-4 mt-4 bg-[hsl(191,52%,30%)] hover:bg-[hsl(191,52%,35%)] rounded-sm"
@@ -37,7 +21,7 @@ export default async function Home() {
             </SubmitButton>
           </form>
         ) : (
-          <Link href="/auth/sign-in">Sign In</Link>
+          <Link href="/sign-in">Sign In</Link>
         )}
         <Link href="/dashboard">Protected Page 🛡️</Link>
         <div id="divider"></div>
