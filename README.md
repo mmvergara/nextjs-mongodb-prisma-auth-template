@@ -29,7 +29,7 @@ Sign-up, sign-in, sign-out and protected routes already work when you clone it, 
 ---
 
 > [!NOTE]
-> The `master` branch is trimmed down to the template itself: the auth code, a plain home page and placeholder metadata, so your copy has nothing to delete. The landing page, docs and SEO behind the live demo live on the [`site`](https://github.com/mmvergara/nextjs-mongodb-prisma-auth-template/tree/site) branch.
+> The `main` branch is trimmed down to the template itself: the auth code, a plain home page and placeholder metadata, so your copy has nothing to delete. The landing page, docs and SEO behind the live demo live on the [`site`](https://github.com/mmvergara/nextjs-mongodb-prisma-auth-template/tree/site) branch.
 
 ## Features
 
