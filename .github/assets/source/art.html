@@ -1,0 +1,164 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0A0A; --panel: #121214; --line: #26262B; --ink: #FAFAFA; --mute: #8A8A93;
+    --green: #00ED64; --indigo: #5A67D8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #333; font-family: Inter, sans-serif; color: var(--ink); }
+  .board { position: relative; overflow: hidden; background: var(--bg); margin-bottom: 40px; }
+  .mono { font-family: "JetBrains Mono", monospace; }
+
+  /* subtle dotted grid, fades toward the edges */
+  .grid::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(#ffffff14 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse at 70% 50%, #000 20%, transparent 75%);
+  }
+  .glow { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .35; }
+
+  /* The logo is always the real file in public/brand, so a logo change only needs a re-render. */
+  .logo { display: block; }
+
+  .chip { font-family: "JetBrains Mono", monospace; font-size: 15px; padding: 7px 12px; border: 1px solid var(--line);
+          border-radius: 8px; color: #C9C9D1; background: #ffffff06; display: inline-flex; gap: 8px; align-items: center; }
+  .chip b { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+
+
+  /* A card screenshot from shots/: the app's own card, so no extra frame. */
+  .cardshot { display: block; border-radius: 16px; box-shadow: 0 30px 80px #000c, 0 0 0 1px #2E2E35; }
+
+  /* ---------- social preview 1280x640 ---------- */
+  #social { width: 1280px; height: 640px; }
+  #social .left { position: absolute; left: 72px; top: 92px; width: 600px; }
+  #social h1 { font-family: "JetBrains Mono", monospace; font-size: 50px; line-height: 1.08; letter-spacing: -1.5px; margin-top: 36px; font-weight: 800; }
+  #social h1 span { font-weight: 400; color: #D4D4DA; }
+  #social p.tag { font-size: 24px; color: #B4B4BC; margin-top: 22px; line-height: 1.4; }
+  #social p.tag em { font-style: normal; color: var(--green); }
+  #social .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+  #social .shot { position: absolute; right: 110px; top: 64px; width: 390px; transform: rotate(-3deg); }
+
+  /* ---------- Open Graph 1200x630 (app/opengraph-image.png) ---------- */
+  #og { width: 1200px; height: 630px; }
+  #og .left { position: absolute; left: 64px; top: 70px; width: 600px; }
+  #og .eyebrow { font-family: "JetBrains Mono", monospace; color: var(--green); font-size: 18px; letter-spacing: 1px; text-transform: uppercase; margin-top: 26px; }
+  #og h1 { font-family: "JetBrains Mono", monospace; font-size: 54px; line-height: 1.06; letter-spacing: -2px; font-weight: 800; margin-top: 14px; }
+  #og h1 span { font-weight: 400; color: #D4D4DA; }
+  #og .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  #og .shot { position: absolute; right: 90px; top: 70px; width: 370px; transform: rotate(-3deg); }
+
+  /* ---------- README hero 1200x560 ---------- */
+  #hero { width: 1200px; height: 660px; }
+  #hero .row { position: absolute; left: 0; right: 0; top: 70px; display: flex; justify-content: center; align-items: flex-start; gap: 26px; }
+  #hero .step { width: 352px; }
+  #hero .label { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; font-family: "JetBrains Mono", monospace; }
+  #hero .label .n { color: var(--green); font-weight: 700; font-size: 15px; }
+  #hero .label .t { font-weight: 700; font-size: 17px; }
+  #hero .label .d { color: var(--mute); font-size: 13px; margin-left: auto; }
+  #hero .foot { position: absolute; bottom: 34px; left: 0; right: 0; text-align: center; font-family: "JetBrains Mono", monospace; color: var(--mute); font-size: 14px; }
+  #hero .foot b { color: var(--ink); font-weight: 500; }
+
+  /* ---------- how it works 1200x430 ---------- */
+  #flow { width: 1200px; height: 360px; }
+  #flow .lane { position: absolute; left: 60px; right: 60px; top: 112px; display: flex; align-items: stretch; justify-content: space-between; }
+  #flow .node { width: 172px; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 16px 16px 18px; position: relative; }
+  #flow .node .k { font-family: "JetBrains Mono", monospace; font-size: 11.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--mute); }
+  #flow .node .f { font-family: "JetBrains Mono", monospace; font-size: 15.5px; font-weight: 700; margin-top: 8px; }
+  #flow .node .x { font-size: 13.5px; color: #A9A9B2; margin-top: 8px; line-height: 1.45; }
+  #flow .node.hl { border-color: #00ED6466; box-shadow: 0 0 0 1px #00ED6422, 0 10px 40px #00ED6414; }
+  #flow .node.ix { border-color: #5A67D877; }
+  #flow .arrow { align-self: center; width: 26px; height: 2px; background: #3A3A42; position: relative; }
+  #flow .arrow::after { content: ""; position: absolute; right: -1px; top: -4px; border: 5px solid transparent; border-left: 7px solid #3A3A42; border-right: 0; }
+  #flow h2 { position: absolute; left: 60px; top: 46px; font-family: "JetBrains Mono", monospace; font-size: 20px; }
+  #flow h2 span { color: var(--mute); font-weight: 400; }
+  #flow .note { position: absolute; left: 60px; right: 60px; bottom: 34px; display: flex; gap: 28px; font-size: 14px; color: #A9A9B2; }
+  #flow .note b { color: var(--ink); font-weight: 600; }
+  #flow .note i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; margin-right: 8px; }
+</style>
+</head>
+<body>
+
+<!-- Social preview -->
+<div class="board grid" id="social">
+  <div class="glow" style="width:520px;height:420px;background:var(--green);right:80px;top:120px;opacity:.16"></div>
+  <div class="glow" style="width:420px;height:360px;background:var(--indigo);right:340px;top:300px;opacity:.22"></div>
+  <div class="left">
+    <img class="logo" src="../../../public/brand/symbol-dark.svg" width="120" height="120" alt="" style="margin:-17px 0 -17px -17px">
+    <h1>nextjs-mongodb-prisma<br><span>auth-template</span></h1>
+    <p class="tag">Working sign-up, sign-in and protected routes<br><em>before your first commit.</em></p>
+    <div class="chips">
+      <span class="chip"><b style="background:#FAFAFA"></b>Next.js 16</span>
+      <span class="chip"><b style="background:#FAFAFA;border-radius:50%"></b>Better Auth</span>
+      <span class="chip"><b style="background:#5A67D8"></b>Prisma</span>
+      <span class="chip"><b style="background:#00ED64"></b>MongoDB</span>
+    </div>
+  </div>
+  <img class="shot cardshot" src="./shots/sign-up.png" alt="">
+</div>
+
+<!-- Open Graph / Twitter card -->
+<div class="board grid" id="og">
+  <div class="glow" style="width:520px;height:420px;background:var(--green);right:60px;top:120px;opacity:.16"></div>
+  <div class="glow" style="width:420px;height:360px;background:var(--indigo);right:300px;top:300px;opacity:.22"></div>
+  <div class="left">
+    <img class="logo" src="../../../public/brand/symbol-dark.svg" width="110" height="110" alt="" style="margin:-15px 0 -15px -15px">
+    <p class="eyebrow">Free &middot; Open source &middot; MIT</p>
+    <h1>Next.js auth template<br><span>Better Auth, Prisma<br>and MongoDB</span></h1>
+    <div class="chips">
+      <span class="chip"><b style="background:#FAFAFA"></b>Next.js 16</span>
+      <span class="chip"><b style="background:#FAFAFA;border-radius:50%"></b>Better Auth</span>
+      <span class="chip"><b style="background:#5A67D8"></b>Prisma 6</span>
+      <span class="chip"><b style="background:#00ED64"></b>MongoDB</span>
+    </div>
+  </div>
+  <img class="shot cardshot" src="./shots/sign-up.png" alt="">
+</div>
+
+<!-- README hero -->
+<div class="board grid" id="hero">
+  <div class="glow" style="width:600px;height:300px;background:var(--green);left:300px;top:240px;opacity:.10"></div>
+  <div class="glow" style="width:400px;height:300px;background:var(--indigo);left:700px;top:280px;opacity:.16"></div>
+  <div class="row">
+    <div class="step">
+      <div class="label"><span class="n">01</span><span class="t">Sign up</span><span class="d">server action</span></div>
+      <img class="cardshot" src="./shots/sign-up.png" width="352" alt="">
+    </div>
+    <div class="step">
+      <div class="label"><span class="n">02</span><span class="t">Protected page</span><span class="d">proxy.ts</span></div>
+      <img class="cardshot" src="./shots/dashboard.png" width="352" alt="">
+    </div>
+    <div class="step">
+      <div class="label"><span class="n">03</span><span class="t">Signed in</span><span class="d">getSession()</span></div>
+      <img class="cardshot" src="./shots/home-signed-in.png" width="352" alt="">
+    </div>
+  </div>
+  <div class="foot">Real screenshots of the template, running as cloned. <b>Plain CSS, no UI kit: swap in your own design.</b></div>
+</div>
+
+<!-- How it works -->
+<div class="board" id="flow">
+  <h2>How a request is authenticated <span>/ one session, checked at every layer</span></h2>
+  <div class="lane">
+    <div class="node"><div class="k">Browser</div><div class="f">/dashboard</div><div class="x">Sends the session cookie Better Auth set at sign-in.</div></div>
+    <div class="arrow"></div>
+    <div class="node hl"><div class="k">Next.js proxy</div><div class="f">proxy.ts</div><div class="x">Validates the session; redirects to /sign-in if missing.</div></div>
+    <div class="arrow"></div>
+    <div class="node"><div class="k">Page / action</div><div class="f">getSession()</div><div class="x">Checks again on the server, so the page is safe on its own.</div></div>
+    <div class="arrow"></div>
+    <div class="node hl"><div class="k">Auth</div><div class="f">lib/auth.ts</div><div class="x">Better Auth: scrypt hashing, sessions, 5-min cookie cache.</div></div>
+    <div class="arrow"></div>
+    <div class="node ix"><div class="k">Data</div><div class="f">Prisma → Mongo</div><div class="x">user, session, account and verification collections.</div></div>
+  </div>
+  <div class="note">
+    <span><i style="background:var(--green)"></i><b>Auth checks</b> happen in the proxy and again in the page.</span>
+    <span><i style="background:var(--indigo)"></i><b>Prisma 6</b> with a MongoDB replica set, Atlas works as is.</span>
+  </div>
+</div>
+
+</body>
+</html>

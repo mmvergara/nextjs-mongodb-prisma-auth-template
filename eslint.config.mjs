@@ -5,5 +5,6 @@ import nextTs from "eslint-config-next/typescript";
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
+  // .github/assets/source holds Node scripts that render the README and SEO images.
+  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", ".github/**"]),
 ]);

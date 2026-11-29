@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "author": "mmvergara",
-  "description": "Template repository for building a Next.js application with MongoDB, Prisma, and Next Auth authentication",
+  "description": "Next.js 16 authentication template with Better Auth, Prisma and MongoDB",
   "engines": {
     "node": ">=20.9.0"
   },
@@ -29,5 +29,23 @@
     "eslint-config-next": "^16.4.6",
     "prisma": "^6.19.3",
     "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "deepmerge-ts": "^8.0.2",
+    "effect": "^3.22.5",
+    "eslint-plugin-import": {
+      "eslint": "$eslint"
+    },
+    "eslint-plugin-jsx-a11y": {
+      "eslint": "$eslint"
+    },
+    "eslint-plugin-react": {
+      "eslint": "$eslint"
+    }
+  },
+  "allowScripts": {
+    "prisma": true,
+    "@prisma/client": true,
+    "@prisma/engines": true
   }
 }

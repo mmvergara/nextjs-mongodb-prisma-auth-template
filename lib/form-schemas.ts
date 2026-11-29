@@ -7,8 +7,8 @@ const email = z.email({
 
 const password = z
   .string({ error: "Password is required" })
-  .min(8, "Password must be more than 8 characters")
-  .max(32, "Password must be less than 32 characters");
+  .min(8, "Password must be at least 8 characters")
+  .max(32, "Password must be at most 32 characters");
 
 export const signInSchema = z.object({ email, password });
 export type SignInValues = z.infer<typeof signInSchema>;
@@ -18,7 +18,7 @@ export const signUpSchema = z.object({
   password,
   username: z
     .string({ error: "Username is required" })
-    .min(4, "Username is required")
-    .max(32, "Username must be less than 32 characters"),
+    .min(4, "Username must be at least 4 characters")
+    .max(32, "Username must be at most 32 characters"),
 });
 export type SignUpValues = z.infer<typeof signUpSchema>;

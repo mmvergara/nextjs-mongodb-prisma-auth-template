@@ -13,19 +13,53 @@ export default function SignInPage() {
   };
 
   return (
-    <main>
-      <Link className="home-link" href="/">
-        ◄ Home
-      </Link>
-      <form className="main-container" action={handleFormSubmit}>
-        <h1 className="header-text">Sign In</h1>
-        <input name="email" type="email" placeholder="Email" />
-        <input name="password" type="password" placeholder="Password" />
-        <SubmitButton pendingText="Logging in...">Login</SubmitButton>
-        <Link className="auth-link" href="/sign-up">
-          Don&apos;t have an account? Sign Up
-        </Link>
-      </form>
+    <main className="center-page">
+      <section className="card">
+        <div className="card-bar">
+          <span />
+          <span />
+          <span />
+          <p>/sign-in</p>
+        </div>
+        <div className="card-body">
+          <h1>Sign in</h1>
+          <p className="card-sub">Welcome back. Sign in to your account.</p>
+          <form className="auth-form" action={handleFormSubmit}>
+            <div className="field">
+              <label htmlFor="email">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                placeholder="you@example.com"
+              />
+            </div>
+            <div className="field">
+              <label htmlFor="password">Password</label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autoComplete="current-password"
+                placeholder="••••••••"
+              />
+            </div>
+            <SubmitButton
+              pendingText="Signing in..."
+              className="btn btn-primary btn-block"
+            >
+              Sign in
+            </SubmitButton>
+          </form>
+          <p className="card-foot">
+            Don&apos;t have an account?{" "}
+            <Link className="link" href="/sign-up">
+              Sign up
+            </Link>
+          </p>
+        </div>
+      </section>
     </main>
   );
 }

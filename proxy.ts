@@ -15,7 +15,8 @@ export async function proxy(request: NextRequest) {
 
   if (authRoutes.includes(nextUrl.pathname)) {
     // Signed-in users have no reason to see the sign-in or sign-up pages.
-    if (isLoggedIn) return NextResponse.redirect(new URL("/dashboard", nextUrl));
+    if (isLoggedIn)
+      return NextResponse.redirect(new URL("/dashboard", nextUrl));
     return NextResponse.next();
   }
 
@@ -27,5 +28,11 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!.+\\.[\\w]+$|_next).*)", "/", "/(api|trpc)(.*)"],
+  // Static files, Next.js internals and /.well-known/* skip the proxy, so
+  // discovery files that don't exist return a real 404 instead of a redirect.
+  matcher: [
+    "/((?!.+\\.[\\w]+$|_next|\\.well-known).*)",
+    "/",
+    "/(api|trpc)(.*)",
+  ],
 };

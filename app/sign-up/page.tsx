@@ -25,31 +25,65 @@ export default function SignUpPage() {
   };
 
   return (
-    <main>
-      <Link className="home-link" href="/">
-        ◄ Home
-      </Link>
-      <form className="main-container" action={handleFormSubmit}>
-        <h1 className="header-text">Sign Up</h1>
-        <p
-          style={{
-            textAlign: "center",
-            fontSize: "0.8rem",
-            color: "#777",
-          }}
-        >
-          Demo app, please don&apos;t use your real email or password
-        </p>
-        <input name="username" type="text" placeholder="Username" />
-        <input name="email" type="email" placeholder="Email" />
-        <input name="password" type="password" placeholder="Password" />
-        <SubmitButton pendingText="Creating account...">
-          Create Account
-        </SubmitButton>
-        <Link className="auth-link" href="/sign-in">
-          Already have an account? Sign In
-        </Link>
-      </form>
+    <main className="center-page">
+      <section className="card">
+        <div className="card-bar">
+          <span />
+          <span />
+          <span />
+          <p>/sign-up</p>
+        </div>
+        <div className="card-body">
+          <h1>Create an account</h1>
+          <p className="card-sub">
+            Demo app, please don&apos;t use your real email or password.
+          </p>
+          <form className="auth-form" action={handleFormSubmit}>
+            <div className="field">
+              <label htmlFor="username">Username</label>
+              <input
+                id="username"
+                name="username"
+                type="text"
+                autoComplete="username"
+                placeholder="ada_lovelace"
+              />
+            </div>
+            <div className="field">
+              <label htmlFor="email">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                placeholder="you@example.com"
+              />
+            </div>
+            <div className="field">
+              <label htmlFor="password">Password</label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autoComplete="new-password"
+                placeholder="8 to 32 characters"
+              />
+            </div>
+            <SubmitButton
+              pendingText="Creating account..."
+              className="btn btn-primary btn-block"
+            >
+              Create account
+            </SubmitButton>
+          </form>
+          <p className="card-foot">
+            Already have an account?{" "}
+            <Link className="link" href="/sign-in">
+              Sign in
+            </Link>
+          </p>
+        </div>
+      </section>
     </main>
   );
 }
