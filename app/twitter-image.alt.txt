@@ -1,1 +1,0 @@
-Next.js auth template with Better Auth, Prisma and MongoDB, next to a screenshot of the template's sign-up form
